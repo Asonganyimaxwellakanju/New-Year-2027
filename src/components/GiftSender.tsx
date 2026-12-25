@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useOrigin } from "@/hooks/useOrigin";
 import { tidyName } from "@/lib/recipient";
 import { giftLink, whatsAppGift } from "@/lib/share";
@@ -16,6 +16,13 @@ export function GiftSender() {
   const [typed, setTyped] = useState("");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
+  // On a slow connection a name can be typed before the page is ready to listen.
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (input.current?.value) setTyped(input.current.value);
+  }, []);
+
+  const ready = origin !== "";
   const name = tidyName(typed);
   const link = giftLink(origin, typed);
   const message = whatsAppGift(origin, typed);
@@ -24,7 +31,7 @@ export function GiftSender() {
   // Lets the keyboard's own send key do the same as the button.
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    window.open(message, "_blank", "noopener,noreferrer");
+    if (ready) window.open(message, "_blank", "noopener,noreferrer");
   };
 
   const copy = async () => {
@@ -43,6 +50,7 @@ export function GiftSender() {
           <label htmlFor="name">Who is this surprise for?</label>
         </h1>
         <input
+          ref={input}
           id="name"
           value={typed}
           onChange={(event) => {
@@ -57,15 +65,21 @@ export function GiftSender() {
           placeholder="Type their name"
           className="mt-9 block h-17 w-full rounded-[2px] border border-gold/50 bg-paper px-4 text-center text-3xl text-ivory transition-colors placeholder:text-ivory/55 focus:border-gold-pale focus:outline-none"
         />
-        <GoldButton
-          href={message}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 min-h-17 w-full text-2xl"
-        >
-          <WhatsAppIcon className="size-7" />
-          Send on WhatsApp
-        </GoldButton>
+        {ready ? (
+          <GoldButton
+            href={message}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 min-h-17 w-full text-2xl"
+          >
+            <WhatsAppIcon className="size-7" />
+            Send on WhatsApp
+          </GoldButton>
+        ) : (
+          <GoldButton disabled className="mt-5 min-h-17 w-full text-2xl opacity-60">
+            One moment...
+          </GoldButton>
+        )}
       </form>
 
       <p className="mt-6 text-xl leading-snug text-balance">
