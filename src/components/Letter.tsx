@@ -38,6 +38,12 @@ export function Letter({ onFinale, onFortune, onReplay }: Props) {
         ))}
       </div>
 
+      <Appear className="mt-16 sm:mt-20">
+        <p className="max-w-[18ch] text-[1.9rem] leading-[1.2] text-balance text-gold-pale italic sm:max-w-none sm:text-[2.4rem]">
+          {letter.toast}
+        </p>
+      </Appear>
+
       <motion.h2
         className="mt-14 font-display leading-none lining-nums sm:mt-16"
         initial={{ opacity: 0, scale: 0.95 }}

@@ -6,10 +6,14 @@ export const welcome = {
 };
 
 export const letter = {
-  opening: "Wishing you a great 2027, my friend.",
-  body: ["Good health, good money and good news all year."],
+  opening: "Wishing you a bright and prosperous 2027.",
+  body: [
+    "May it bring you good health, peace of mind and success in all you do.",
+    "May your hard work pay off and your plans come through.",
+  ],
+  toast: "Here's to new beginnings and beautiful possibilities.",
   finale: ["HAPPY NEW YEAR", "2027!"],
-  signature: "Best wishes",
+  signature: "With warm wishes",
 };
 
 /** Three of these are dealt face down after the letter; the visitor turns one. */
