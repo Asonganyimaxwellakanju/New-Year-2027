@@ -6,32 +6,28 @@ export const welcome = {
 };
 
 export const letter = {
-  opening: "Wishing you a bright and prosperous 2027.",
-  body: [
-    "May it bring you good health, peace of mind and success in all you do.",
-    "May your hard work pay off, your plans come through and your home be full of laughter.",
-  ],
-  toast: "Here's to new beginnings and beautiful possibilities.",
+  opening: "Wishing you a great 2027, my friend.",
+  body: ["Good health, good money and good news all year."],
   finale: ["HAPPY NEW YEAR", "2027!"],
-  signature: "With warm wishes",
+  signature: "Best wishes",
 };
 
 /** Three of these are dealt face down after the letter; the visitor turns one. */
 export const fortunes = {
   invitation: "Pick a wish for your year",
   wishes: [
-    "Good health, all year long.",
-    "Peace of mind in every season.",
-    "Success in the work of your hands.",
-    "Doors that open at the right time.",
-    "More than enough, with some to share.",
-    "Good news when you need it most.",
-    "Safe journeys, wherever you go.",
-    "Wisdom for every decision you face.",
-    "Strength for the hard days and joy in the good ones.",
-    "A home full of laughter.",
-    "Progress you can see, month after month.",
-    "Good people beside you at every step.",
+    "Good health all year.",
+    "More money, less stress.",
+    "The big chance you have been waiting for.",
+    "Good news when you need it.",
+    "Safe journeys everywhere you go.",
+    "Big plans that finally work out.",
+    "Strong friendships that last.",
+    "Doors opening on every side.",
+    "Peace of mind.",
+    "Hard work that pays off.",
+    "Bills paid, with plenty left over.",
+    "A win worth celebrating.",
   ],
 };
 
