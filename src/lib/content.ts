@@ -1,7 +1,7 @@
 /** Every word the visitor reads. Edit here to personalise the greeting. */
 export const welcome = {
-  title: (name: string) => `New Year Wishes for ${name || "You"}`,
-  action: "OPEN YOUR WISHES",
+  title: (name: string) => `A Message for ${name || "You"}`,
+  action: "OPEN YOUR MESSAGE",
   hint: "or press and hold the seal",
 };
 
@@ -42,16 +42,17 @@ export const skyHint = "Tap anywhere to light up the sky";
 
 /** The card WhatsApp shows with the link. */
 export const preview = {
-  title: (name: string) => `New Year Wishes for ${name || "You"}`,
+  title: (name: string) => `A Message for ${name || "You"}`,
   description: "Tap to open.",
 };
 
+// Nothing seen before the envelope opens should mention the New Year.
 // WhatsApp messages. Keep these free of emoji: some computers garble them on
 // the way into WhatsApp.
 
 /** The message you send from the /send page. */
 export const giftText = (name: string) =>
-  `${name ? `${name}, here` : "Here"} are my New Year wishes for you.\n\nTap here to open them:`;
+  `${name ? `${name}, ` : ""}I have a message for you.\n\nTap here to open it:`;
 
 /** The message a visitor sends when they pass the greeting on. */
 export const shareText = giftText("");

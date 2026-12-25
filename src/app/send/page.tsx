@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GiftSender } from "@/components/GiftSender";
 
 export const metadata: Metadata = {
-  title: "Send New Year wishes",
+  title: "Send a message",
   robots: { index: false, follow: false },
 };
 
