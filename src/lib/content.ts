@@ -36,7 +36,7 @@ export const fortunes = {
 };
 
 /** The maker's mark, at the foot of the greeting and the sending page. */
-export const maker = { lead: "Made by", name: "Max Global Tech™" };
+export const maker = { lead: "Made by", name: "Max Global Tech" };
 
 export const skyHint = "Tap anywhere to light up the sky";
 

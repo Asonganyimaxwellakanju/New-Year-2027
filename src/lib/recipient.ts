@@ -11,14 +11,14 @@ export function cleanName(raw: string) {
   return /^\.*$/.test(short) ? "" : short;
 }
 
-/** "wendy ayuk", typed in a hurry, becomes "Wendy Ayuk"; "&" would clutter the link. */
+/** "ama mensah", typed in a hurry, becomes "Ama Mensah"; "&" would clutter the link. */
 export function tidyName(raw: string) {
   const name = cleanName(raw.replace(/\s*&\s*/g, " and "));
   if (name !== name.toLowerCase()) return name;
   return name.replace(/(^|[\s-])(?!and\s)(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());
 }
 
-/** "Wendy Ayuk" ⇄ "Wendy-Ayuk". A real hyphen is kept as an underscore. */
+/** "Ama Mensah" ⇄ "Ama-Mensah". A real hyphen is kept as an underscore. */
 export function nameToPath(name: string) {
   return encodeURIComponent(name.replace(/-/g, "_").replace(/ /g, "-"));
 }
