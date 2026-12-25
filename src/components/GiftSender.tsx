@@ -5,6 +5,7 @@ import { useOrigin } from "@/hooks/useOrigin";
 import { tidyName } from "@/lib/recipient";
 import { giftLink, whatsAppGift } from "@/lib/share";
 import { GoldButton } from "./GoldButton";
+import { MakerMark } from "./MakerMark";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const quiet =
@@ -102,6 +103,8 @@ export function GiftSender() {
           </span>
         </button>
       </div>
+
+      <MakerMark className="mt-10" />
     </main>
   );
 }

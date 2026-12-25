@@ -6,14 +6,12 @@ export const welcome = {
 };
 
 export const letter = {
-  opening:
-    "Before the year comes to an end, I just want to take a moment to appreciate you.",
+  opening: "Psst... 2026 was better with you in it.",
   body: [
-    "Thank you for being part of my journey, for the memories, the kindness, the support and every little moment that made this year meaningful.",
-    "As we step into 2027, may your days be filled with happiness, your efforts bring success, and your dreams find their way into reality.",
-    "May this new chapter bring you peace, growth, beautiful opportunities and countless reasons to smile.",
+    "Thank you for the laughs, the kindness and every time you showed up.",
+    "May 2027 bring you good news, good food, full pockets and far too many reasons to smile.",
   ],
-  toast: "Here's to new beginnings and beautiful possibilities.",
+  toast: "New year, same wonderful you.",
   finale: ["HAPPY NEW YEAR", "2027!"],
   signature: "With love and appreciation",
 };
@@ -36,6 +34,9 @@ export const fortunes = {
     "You will surprise yourself, and everyone will say they knew.",
   ],
 };
+
+/** The maker's mark, at the foot of the greeting and the sending page. */
+export const maker = { lead: "Made by", name: "Max Global Tech™" };
 
 export const skyHint = "Tap anywhere to light up the sky";
 

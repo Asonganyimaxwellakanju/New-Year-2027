@@ -8,6 +8,7 @@ import { whatsAppShare } from "@/lib/share";
 import { ceremony } from "@/lib/timeline";
 import { FortuneCards } from "./FortuneCards";
 import { GoldButton } from "./GoldButton";
+import { MakerMark } from "./MakerMark";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 interface Props {
@@ -29,7 +30,7 @@ export function Letter({ onFinale, onFortune, onReplay }: Props) {
     <div className="flex w-full flex-col items-center px-7 pb-[max(4rem,env(safe-area-inset-bottom))] text-center">
       <LeadLine text={letter.opening} />
 
-      <div className="mt-12 flex max-w-[35rem] flex-col gap-7 text-[1.35rem] leading-[1.55] text-pretty sm:mt-14 sm:gap-8 sm:text-2xl sm:leading-[1.55]">
+      <div className="mt-12 flex max-w-[35rem] flex-col gap-7 text-[1.35rem] leading-[1.55] text-balance sm:mt-14 sm:gap-8 sm:text-2xl sm:leading-[1.55]">
         {letter.body.map((paragraph, i) => (
           <Appear key={paragraph} delay={introduced ? 0.1 : 2.4 + i * 0.35}>
             <p>{paragraph}</p>
@@ -85,6 +86,10 @@ export function Letter({ onFinale, onFortune, onReplay }: Props) {
           <p className="text-lg text-ivory/75 italic">{skyHint}</p>
         </Appear>
       )}
+
+      <Appear className="mt-14">
+        <MakerMark />
+      </Appear>
     </div>
   );
 }
