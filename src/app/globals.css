@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070605;
+  --color-paper: #15120d;
+  --color-gold: #d9b56c;
+  --color-gold-pale: #f5e3b3;
+  --color-gold-deep: #8c6428;
+  --color-ivory: #ede4d0;
+
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, serif;
+  --font-letter: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
+
+  --ease-ceremony: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(217 181 108 / 0.35) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    font-family: var(--font-letter);
+    color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold-pale);
+    outline-offset: 5px;
+  }
+}
+
+/* Polished metal: a horizon line through the middle of each glyph, plus a
+   band of light that crosses it now and then. */
+@utility text-metal {
+  color: transparent;
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 44%,
+      rgb(255 250 230 / 0.85) 50%,
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      #fdf3d0 8%,
+      #e8ca82 30%,
+      #a87a34 49%,
+      #f6e0a4 55%,
+      #cf9f50 76%,
+      #87602a 94%
+    );
+  background-size:
+    300% 100%,
+    100% 100%;
+  background-position:
+    130% 0,
+    0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: glint 9s ease-in-out infinite;
+  animation-delay: var(--glint-delay, 0s);
+}
+
+@keyframes glint {
+  0%,
+  12% {
+    background-position:
+      130% 0,
+      0 0;
+  }
+  38%,
+  100% {
+    background-position:
+      -30% 0,
+      0 0;
+  }
+}
+
+/* Soft top and bottom edges for the digit that turns over. */
+@utility mask-roll {
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-metal {
+    animation: none;
+  }
+}
