@@ -1,37 +1,37 @@
 /** Every word the visitor reads. Edit here to personalise the greeting. */
 export const welcome = {
-  title: (name: string) => `A Little Surprise for ${name || "You"}...`,
-  action: "OPEN YOUR SURPRISE",
+  title: (name: string) => `New Year Wishes for ${name || "You"}`,
+  action: "OPEN YOUR WISHES",
   hint: "or press and hold the seal",
 };
 
 export const letter = {
-  opening: "Psst... 2026 was better with you in it.",
+  opening: "Wishing you a bright and prosperous 2027.",
   body: [
-    "Thank you for the laughs, the kindness and every time you showed up.",
-    "May 2027 bring you good news, good food, full pockets and far too many reasons to smile.",
+    "May it bring you good health, peace of mind and success in all you do.",
+    "May your hard work pay off, your plans come through and your home be full of laughter.",
   ],
-  toast: "New year, same wonderful you.",
+  toast: "Here's to new beginnings and beautiful possibilities.",
   finale: ["HAPPY NEW YEAR", "2027!"],
-  signature: "With love and appreciation",
+  signature: "With warm wishes",
 };
 
 /** Three of these are dealt face down after the letter; the visitor turns one. */
 export const fortunes = {
-  invitation: "Choose a card for your year",
+  invitation: "Pick a wish for your year",
   wishes: [
-    "An unexpected door opens in spring.",
-    "Someone you miss will think of you first, and call.",
-    "The thing you almost gave up on will be the thing that works.",
-    "You will laugh until you cry, twice before June.",
-    "A quiet morning will bring the answer you have been chasing.",
-    "One small yes will become your favourite story of the year.",
-    "A stranger will become a friend you cannot imagine being without.",
-    "The kindness you give away will find its way back to you.",
-    "You will stand somewhere new and feel completely at home.",
-    "Good news arrives on a day you almost stayed in bed.",
-    "Something you planted long ago begins to bloom.",
-    "You will surprise yourself, and everyone will say they knew.",
+    "Good health, all year long.",
+    "Peace of mind in every season.",
+    "Success in the work of your hands.",
+    "Doors that open at the right time.",
+    "More than enough, with some to share.",
+    "Good news when you need it most.",
+    "Safe journeys, wherever you go.",
+    "Wisdom for every decision you face.",
+    "Strength for the hard days and joy in the good ones.",
+    "A home full of laughter.",
+    "Progress you can see, month after month.",
+    "Good people beside you at every step.",
   ],
 };
 
@@ -42,8 +42,8 @@ export const skyHint = "Tap anywhere to light up the sky";
 
 /** The card WhatsApp shows with the link. */
 export const preview = {
-  title: (name: string) => `A Little Surprise for ${name || "You"}`,
-  description: "Tap to open it.",
+  title: (name: string) => `New Year Wishes for ${name || "You"}`,
+  description: "Tap to open.",
 };
 
 // WhatsApp messages. Keep these free of emoji: some computers garble them on
@@ -51,7 +51,7 @@ export const preview = {
 
 /** The message you send from the /send page. */
 export const giftText = (name: string) =>
-  `${name ? `${name}, ` : ""}I have a little New Year surprise for you.\n\nTap here to open it:`;
+  `${name ? `${name}, here` : "Here"} are my New Year wishes for you.\n\nTap here to open them:`;
 
 /** The message a visitor sends when they pass the greeting on. */
 export const shareText = giftText("");

@@ -61,9 +61,7 @@ export function Letter({ onFinale, onFortune, onReplay }: Props) {
       </motion.h2>
 
       <Appear className="mt-14 sm:mt-16">
-        <p className="text-[min(1.5rem,6.2vw)] whitespace-nowrap italic">
-          {letter.signature} <span className="not-italic">❤️</span>
-        </p>
+        <p className="text-[min(1.5rem,6.2vw)] whitespace-nowrap italic">{letter.signature}</p>
       </Appear>
 
       <Appear className="mt-20 w-full sm:mt-24">

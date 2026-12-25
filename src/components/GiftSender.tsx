@@ -48,7 +48,7 @@ export function GiftSender() {
     <main className="mx-auto flex min-h-svh w-full max-w-lg flex-col justify-center px-6 py-12 text-center">
       <form onSubmit={submit}>
         <h1 className="text-[clamp(2.5rem,10vw,3.5rem)] leading-[1.05] text-balance text-gold-pale italic">
-          <label htmlFor="name">Who is this surprise for?</label>
+          <label htmlFor="name">Who are these wishes for?</label>
         </h1>
         <input
           ref={input}
@@ -95,7 +95,7 @@ export function GiftSender() {
 
       <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-1 border-t border-gold/25 pt-5">
         <a href={link} target="_blank" rel="noopener" className={quiet}>
-          See it first
+          See them first
         </a>
         <button type="button" onClick={copy} className={quiet}>
           <span aria-live="polite">

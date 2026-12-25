@@ -1,4 +1,4 @@
-# A Little Surprise for You: New Year 2027
+# New Year Wishes 2027
 
 An interactive greeting: a sealed envelope, a clock striking midnight, and a letter.
 
