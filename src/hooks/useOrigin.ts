@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { linkOrigin } from "@/lib/site";
 
 const never = () => () => {};
 
@@ -8,7 +9,7 @@ const never = () => () => {};
 export function useOrigin() {
   return useSyncExternalStore(
     never,
-    () => window.location.origin,
+    linkOrigin,
     () => "",
   );
 }

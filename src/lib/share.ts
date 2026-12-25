@@ -1,5 +1,6 @@
 import { giftText, shareText } from "./content";
 import { nameToPath, tidyName } from "./recipient";
+import { linkOrigin } from "./site";
 
 /** The link goes on its own line, where it is easiest to see and tap. */
 const whatsApp = (message: string, link: string) =>
@@ -18,5 +19,5 @@ export function whatsAppGift(origin: string, typed: string) {
 
 /** For the visitor (browser only): passes the greeting on without their name in it. */
 export function whatsAppShare() {
-  return whatsApp(shareText, giftLink(window.location.origin, ""));
+  return whatsApp(shareText, giftLink(linkOrigin(), ""));
 }

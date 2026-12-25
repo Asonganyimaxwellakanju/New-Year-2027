@@ -26,6 +26,5 @@ no password: it only makes links, so nothing private is stored there.
 
 ## Publishing
 
-There is no database, but the personal pages (`/for/Name`) need a host that runs Next.js. Vercel works with no configuration.
-On any other host, set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) before
-building, so that WhatsApp can load the preview image.
+There is no database, but the personal pages (`/for/Name`) need a host that runs Next.js. Pushing to `main` updates https://maxglobaltech.vercel.app.
+If the site moves, change the address in `src/lib/site.ts`.
