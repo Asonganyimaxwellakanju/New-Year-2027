@@ -14,9 +14,6 @@ Open `/send`, type a name, and send that person their own link (`/for/Ama`).
 The page is not linked from the greeting or listed by search engines, but it has
 no password: it only makes links, so nothing private is stored there.
 
-The envelope stays sealed until 00:00 on 1 January 2027, by the clock on the
-visitor's own phone (`src/lib/lock.ts`). Add `?preview` to a link to look inside early.
-
 ## Make it yours
 
 | What | Where |

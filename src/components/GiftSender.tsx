@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useSecondsLeft } from "@/hooks/useMidnight";
 import { useOrigin } from "@/hooks/useOrigin";
-import { PREVIEW } from "@/lib/lock";
 import { tidyName } from "@/lib/recipient";
 import { giftLink, whatsAppGift } from "@/lib/share";
 import { GoldButton } from "./GoldButton";
@@ -25,8 +23,7 @@ export function GiftSender() {
     if (input.current?.value) setTyped(input.current.value);
   }, []);
 
-  const left = useSecondsLeft();
-  const ready = origin !== "" && left !== null;
+  const ready = origin !== "";
   const name = tidyName(typed);
   const link = giftLink(origin, typed);
   const message = whatsAppGift(origin, typed);
@@ -90,12 +87,6 @@ export function GiftSender() {
         WhatsApp will open. Choose {name || "who to send it to"}, then press send.
       </p>
 
-      {left !== null && left > 0 && (
-        <p className="mt-4 text-xl leading-snug text-balance text-gold-pale">
-          Send it any time. It stays sealed until 00:00 on 1 January.
-        </p>
-      )}
-
       {isLocal && (
         <p className="mt-5 text-lg leading-snug text-balance text-gold">
           Just for testing: people can’t open this until the site is online.
@@ -103,7 +94,7 @@ export function GiftSender() {
       )}
 
       <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-1 border-t border-gold/25 pt-5">
-        <a href={`${link}?${PREVIEW}`} target="_blank" rel="noopener" className={quiet}>
+        <a href={link} target="_blank" rel="noopener" className={quiet}>
           See it first
         </a>
         <button type="button" onClick={copy} className={quiet}>
