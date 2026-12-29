@@ -3,9 +3,9 @@ export const welcome = {
   title: (name: string) => `A Message for ${name || "You"}`,
   action: "OPEN YOUR MESSAGE",
   hint: "or press and hold the seal",
-  // 1 January 2027 is a Friday. Naming the date or midnight would give it away.
+  // Never say when it opens: any day or time gives the message away.
   sealed: "Still sealed",
-  sealedHint: "Please come back on Friday to open it.",
+  sealedHint: "Please check again later.",
 };
 
 export const letter = {
