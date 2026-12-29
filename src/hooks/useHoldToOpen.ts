@@ -16,7 +16,7 @@ function buzz(ms: number) {
  * `wound` runs from 0 (five to midnight) to 1 (midnight). Holding winds it
  * forward, letting go winds it back, and a click runs it through by itself.
  */
-export function useHoldToOpen(opened: boolean, onHeld: () => void) {
+export function useHoldToOpen(opened: boolean, sealed: boolean, onHeld: () => void) {
   const wound = useMotionValue(0);
   const controls = useRef<ReturnType<typeof animate> | null>(null);
   const holding = useRef(false);
@@ -30,7 +30,7 @@ export function useHoldToOpen(opened: boolean, onHeld: () => void) {
 
   const press = useCallback(
     (event: PointerEvent<HTMLElement>) => {
-      if (opened || !event.isPrimary || event.button !== 0) return;
+      if (opened || sealed || !event.isPrimary || event.button !== 0) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       holding.current = true;
       controls.current?.stop();
@@ -43,7 +43,7 @@ export function useHoldToOpen(opened: boolean, onHeld: () => void) {
         },
       });
     },
-    [opened, onHeld, wound],
+    [opened, sealed, onHeld, wound],
   );
 
   const release = useCallback(() => {

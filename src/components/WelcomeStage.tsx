@@ -3,8 +3,10 @@
 import { motion, useTransform } from "framer-motion";
 import { useCallback, type Ref } from "react";
 import { useHoldToOpen } from "@/hooks/useHoldToOpen";
+import { useSecondsSealed } from "@/hooks/useMidnight";
 import type { OpenedBy } from "@/hooks/useSurpriseSequence";
 import { welcome } from "@/lib/content";
+import { countdown } from "@/lib/lock";
 import { ceremony, opening } from "@/lib/timeline";
 import { Envelope } from "./Envelope";
 import { GoldButton } from "./GoldButton";
@@ -18,8 +20,10 @@ interface Props {
 }
 
 export function WelcomeStage({ recipient, envelopeRef, opened, lead, onOpen }: Props) {
+  const left = useSecondsSealed();
+  const sealed = left !== 0;
   const onHeld = useCallback(() => onOpen("held"), [onOpen]);
-  const { wound, press, release } = useHoldToOpen(opened, onHeld);
+  const { wound, press, release } = useHoldToOpen(opened, sealed, onHeld);
   const pressed = useTransform(wound, [0, 0.15, 1], [1, 0.975, 0.99]);
 
   // Long names get a smaller, wider setting so the button stays on screen.
@@ -74,7 +78,7 @@ export function WelcomeStage({ recipient, envelopeRef, opened, lead, onOpen }: P
           onPointerUp={release}
           onPointerCancel={release}
           onContextMenu={(event) => event.preventDefault()}
-          className={`touch-none select-none [-webkit-touch-callout:none] ${opened ? "" : "cursor-pointer"}`}
+          className={`touch-none select-none [-webkit-touch-callout:none] ${opened || sealed ? "" : "cursor-pointer"}`}
           style={{ scale: pressed }}
           animate={{ y: opened ? 0 : [0, -7, 0] }}
           transition={
@@ -86,14 +90,29 @@ export function WelcomeStage({ recipient, envelopeRef, opened, lead, onOpen }: P
       </motion.div>
 
       <motion.div {...aside(1.5)} className="flex flex-col items-center gap-[min(1rem,2svh)]">
-        <GoldButton
-          onClick={() => onOpen("clicked")}
-          disabled={opened}
-          className="text-[min(0.95rem,3.9vw)] tracking-[0.16em] sm:text-base"
-        >
-          {welcome.action} <span aria-hidden className="opacity-80 brightness-0">✨</span>
-        </GoldButton>
-        <p className="text-lg leading-tight text-ivory/75 italic">{welcome.hint}</p>
+        {left === null ? null : sealed ? (
+          <>
+            <p className="text-lg leading-tight text-ivory/75 italic">{welcome.sealed}</p>
+            <p
+              role="timer"
+              className="font-display text-[min(2.5rem,9.4vw)] leading-none whitespace-nowrap text-gold-pale tabular-nums lining-nums"
+            >
+              {countdown(left)}
+            </p>
+            <p className="text-lg leading-tight text-ivory/75 italic">{welcome.sealedHint}</p>
+          </>
+        ) : (
+          <>
+            <GoldButton
+              onClick={() => onOpen("clicked")}
+              disabled={opened}
+              className="text-[min(0.95rem,3.9vw)] tracking-[0.16em] sm:text-base"
+            >
+              {welcome.action} <span aria-hidden className="opacity-80 brightness-0">✨</span>
+            </GoldButton>
+            <p className="text-lg leading-tight text-ivory/75 italic">{welcome.hint}</p>
+          </>
+        )}
       </motion.div>
     </motion.main>
   );

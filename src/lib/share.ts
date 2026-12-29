@@ -13,8 +13,9 @@ export function giftLink(origin: string, typed: string) {
 }
 
 /** For the sender: a message to one person with their own link. */
-export function whatsAppGift(origin: string, typed: string) {
-  return whatsApp(giftText(tidyName(typed)), giftLink(origin, typed));
+export function whatsAppGift(origin: string, typed: string, secondsLeft: number) {
+  const sealed = secondsLeft === 0 ? "no" : secondsLeft <= 86400 ? "tonight" : "later";
+  return whatsApp(giftText(tidyName(typed), sealed), giftLink(origin, typed));
 }
 
 /** For the visitor (browser only): passes the greeting on without their name in it. */
