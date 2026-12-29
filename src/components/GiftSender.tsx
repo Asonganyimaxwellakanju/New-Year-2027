@@ -29,7 +29,7 @@ export function GiftSender() {
   const ready = origin !== "" && left !== null;
   const name = tidyName(typed);
   const link = giftLink(origin, typed);
-  const message = whatsAppGift(origin, typed, left ?? 0);
+  const message = whatsAppGift(origin, typed);
   const isLocal = /\/\/(localhost|127\.|192\.168\.|10\.)/.test(origin);
 
   // Lets the keyboard's own send key do the same as the button.

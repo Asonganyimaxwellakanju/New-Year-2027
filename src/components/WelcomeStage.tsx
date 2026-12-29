@@ -6,7 +6,6 @@ import { useHoldToOpen } from "@/hooks/useHoldToOpen";
 import { useSecondsSealed } from "@/hooks/useMidnight";
 import type { OpenedBy } from "@/hooks/useSurpriseSequence";
 import { welcome } from "@/lib/content";
-import { countdown } from "@/lib/lock";
 import { ceremony, opening } from "@/lib/timeline";
 import { Envelope } from "./Envelope";
 import { GoldButton } from "./GoldButton";
@@ -92,14 +91,8 @@ export function WelcomeStage({ recipient, envelopeRef, opened, lead, onOpen }: P
       <motion.div {...aside(1.5)} className="flex flex-col items-center gap-[min(1rem,2svh)]">
         {left === null ? null : sealed ? (
           <>
-            <p className="text-lg leading-tight text-ivory/75 italic">{welcome.sealed}</p>
-            <p
-              role="timer"
-              className="font-display text-[min(2.5rem,9.4vw)] leading-none whitespace-nowrap text-gold-pale tabular-nums lining-nums"
-            >
-              {countdown(left)}
-            </p>
-            <p className="text-lg leading-tight text-ivory/75 italic">{welcome.sealedHint}</p>
+            <p className="text-3xl leading-tight text-gold-pale italic">{welcome.sealed}</p>
+            <p className="text-xl leading-tight text-ivory/85">{welcome.sealedHint}</p>
           </>
         ) : (
           <>

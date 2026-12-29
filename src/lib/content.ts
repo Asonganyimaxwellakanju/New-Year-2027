@@ -3,8 +3,9 @@ export const welcome = {
   title: (name: string) => `A Message for ${name || "You"}`,
   action: "OPEN YOUR MESSAGE",
   hint: "or press and hold the seal",
-  sealed: "Sealed until midnight",
-  sealedHint: "Come back when the clock strikes twelve.",
+  // 1 January 2027 is a Friday. Naming the date or midnight would give it away.
+  sealed: "Still sealed",
+  sealedHint: "Please come back on Friday to open it.",
 };
 
 export const letter = {
@@ -53,14 +54,8 @@ export const preview = {
 // the way into WhatsApp.
 
 /** The message you send from the /send page. */
-export const giftText = (name: string, sealed: "no" | "tonight" | "later" = "no") => {
-  const when = {
-    no: "",
-    tonight: " It opens tonight at midnight.",
-    later: " It opens on Thursday night at midnight.",
-  }[sealed];
-  return `${name ? `${name}, ` : ""}I have a message for you.${when}\n\nTap here to ${sealed === "no" ? "open" : "see"} it:`;
-};
+export const giftText = (name: string) =>
+  `${name ? `${name}, ` : ""}I have a message for you.\n\nTap here to open it:`;
 
 /** The message a visitor sends when they pass the greeting on. */
 export const shareText = giftText("");
