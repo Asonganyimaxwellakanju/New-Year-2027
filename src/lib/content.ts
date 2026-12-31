@@ -13,12 +13,11 @@ export const letter = {
   ],
   toast: "Here's to new beginnings and beautiful possibilities.",
   finale: ["HAPPY NEW YEAR", "2027!"],
-  signature: "With warm wishes",
 };
 
 /** Three of these are dealt face down after the letter; the visitor turns one. */
 export const fortunes = {
-  invitation: "Pick a wish for your year",
+  invitation: "Now pick a card and see what 2027 has for you",
   wishes: [
     "Good health all year.",
     "More money, less stress.",
